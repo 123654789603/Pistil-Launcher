@@ -6,7 +6,7 @@
 [![Build](https://img.shields.io/badge/build-GitHub%20Actions-brightgreen)](.github/workflows/build.yml)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)](#)
 
-Pistil Launcher 是一个自研的 Minecraft 启动器，把版本管理、下载、联机、皮肤、音乐和工具收进同一个桌面应用。全部代码开源，可自由使用、修改和分发。
+[下载 v1.0.0](https://github.com/123654789603/Pistil-Launcher/releases/tag/v1.0.0) · Pistil Launcher 是一个自研的 Minecraft 启动器，把版本管理、下载、联机、皮肤、音乐和工具收进同一个桌面应用。全部代码开源，可自由使用、修改和分发。
 
 ## 功能
 
