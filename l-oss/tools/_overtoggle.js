@@ -1,0 +1,1 @@
+﻿(()=>{const l=[...document.querySelectorAll('.skin-switch')].find(x=>x.textContent.includes('显示外层'));const i=l&&l.querySelector('input');if(!i)return 'no';i.click();setTimeout(()=>i.click(),400);return 'clicked'})()

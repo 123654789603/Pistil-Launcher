@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: file: https: http:; media-src 'self' blob: file: https:; connect-src 'self' https: http:;" />
+  <title>花蕊一起听</title>
+  <link rel="stylesheet" href="css/together.css" />
+</head>
+<body>
+  <div id="frame">
+    <header id="bar">
+      <div class="drag">
+        <div class="dot"></div>
+        <div class="tt"><b>花蕊一起听</b><span>LISTEN TOGETHER</span></div>
+      </div>
+      <div class="wbtns">
+        <button id="btnTop" title="置顶">📌</button>
+        <button id="btnMin" title="最小化">—</button>
+        <button id="btnClose" class="close" title="关闭">×</button>
+      </div>
+    </header>
+
+    <section id="joinView">
+      <div class="join-card">
+        <h2>一起听 · 同步听歌</h2>
+        <p>创建房间，把房间号发给朋友；房主放歌，大家自动同步。<br>语音通话与共享屏幕已经移到「联机 → 开黑房」。</p>
+        <div class="row">
+          <button id="btnCreate" class="btn primary">创建房间</button>
+        </div>
+        <div class="row">
+          <input id="roomInput" class="input" placeholder="输入房间号，如 OBSABC123" />
+          <button id="btnJoin" class="btn">加入房间</button>
+        </div>
+        <div id="joinStatus" class="status"></div>
+      </div>
+    </section>
+
+    <section id="roomView">
+      <div class="room-head">
+        <div class="room-code">房间号 <b id="roomCode">—</b></div>
+        <button id="btnCopy" class="mini">复制</button>
+        <div class="spacer"></div>
+        <span id="roomState" class="badge">—</span>
+      </div>
+
+      <div class="body2">
+        <div class="left2">
+          <div class="song-hero">
+            <div class="song-cover" id="songCover"></div>
+            <div class="song-meta">
+              <div id="songName" class="sname">未在播放</div>
+              <div id="songSub" class="ssub">等待房主开始播放…</div>
+              <span id="songState" class="badge song-state">—</span>
+            </div>
+          </div>
+          <div class="guide">
+            <div class="guide-icon">🎧</div>
+            <div class="guide-text">
+              <b>开麦聊天 / 共享屏幕，去开黑房</b>
+              <p>一起听只负责同步播放和成员列表；麦克风、自由麦、共享屏幕已经迁到「联机 → 开黑房」。</p>
+            </div>
+            <button id="btnParty" class="btn primary">去开黑房</button>
+          </div>
+          <div class="listen-tip">保持这个窗口打开即可跟房主同步；关闭窗口或退出房间会停止同步。</div>
+        </div>
+        <div class="right2">
+          <div class="list-title">一起听的人 <span id="memberCount">1</span></div>
+          <div id="members" class="members"></div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="btnLeave" class="ctrl danger">退出房间</button>
+        <div class="spacer"></div>
+        <div id="netState" class="status"></div>
+      </div>
+    </section>
+  </div>
+  <script src="js/together.js"></script>
+</body>
+</html>

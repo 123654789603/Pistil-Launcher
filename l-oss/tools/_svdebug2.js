@@ -1,0 +1,1 @@
+﻿(()=>{const v=window.__pistilSkinViewer;const p=v.playerObject;p.rotation.set(0,0,0);p.position.set(0,0,0);p.skin.body.rotation.x=0.45;p.skin.head.rotation.x=-0.2;p.skin.leftArm.rotation.x=-0.35;p.skin.rightArm.rotation.x=-0.35;p.skin.leftLeg.rotation.x=0.15;p.skin.rightLeg.rotation.x=0.15;return 'ok'})()

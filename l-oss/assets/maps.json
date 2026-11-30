@@ -1,0 +1,20 @@
+{
+  "note": "内置地图库：bundled 指向 assets/maps 下随启动器打包的世界包；也可用 url 字段放在线直链。",
+  "items": [
+    {
+      "name": "超平坦生存",
+      "bundled": "flat-survival.zip",
+      "desc": "一望无际的平原，适合建筑、红石与红石实验"
+    },
+    {
+      "name": "自然探索",
+      "bundled": "explore.zip",
+      "desc": "随机地形：山丘、森林、河流与海洋，适合普通生存"
+    },
+    {
+      "name": "群岛世界",
+      "bundled": "islands.zip",
+      "desc": "固定种子生成，海洋与小岛环绕，适合生存开局"
+    }
+  ]
+}

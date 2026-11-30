@@ -1,0 +1,14 @@
+{
+  "name": "pistil-relay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "花蕊启动器 · Minecraft 联机房间中继服务（零依赖）",
+  "type": "commonjs",
+  "main": "relay-server.js",
+  "scripts": {
+    "start": "node relay-server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

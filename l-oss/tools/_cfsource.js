@@ -1,0 +1,1 @@
+﻿(()=>{const btns=[...document.querySelectorAll('.segmented button')];const mod=btns.find(x=>x.textContent.trim()==='模组');if(mod)mod.click();setTimeout(()=>{const cf=[...document.querySelectorAll('.segmented button')].find(x=>x.textContent.trim()==='CurseForge');if(cf)cf.click();},300);return 'ok'})()

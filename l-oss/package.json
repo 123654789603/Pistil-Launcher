@@ -1,0 +1,83 @@
+{
+  "name": "pistil-launcher",
+  "productName": "Pistil Launcher",
+  "version": "1.0.0",
+  "description": "Minecraft 跨平台启动器 · Java 版 / 基岩版",
+  "main": "main/index.js",
+  "private": true,
+  "author": "Pistil Studio",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --win portable",
+    "dist:mac": "electron-builder --mac",
+    "dist:linux": "electron-builder --linux",
+    "dist:all": "electron-builder -mwl"
+  },
+  "dependencies": {
+    "mineflayer": "^4.39.0",
+    "mineflayer-pathfinder": "^2.4.5"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "esbuild": "^0.28.2",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "studio.pistil.launcher",
+    "productName": "Pistil Launcher",
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "main/**/*",
+      "renderer/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.games",
+      "icon": "assets/icon.png"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Game",
+      "icon": "assets/icon.png"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "portable": {
+      "artifactName": "PistilLauncher-${version}.exe"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/123654789603/Pistil-Launcher.git"
+  },
+  "homepage": "https://github.com/123654789603/Pistil-Launcher",
+  "bugs": {
+    "url": "https://github.com/123654789603/Pistil-Launcher/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

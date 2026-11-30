@@ -1,0 +1,143 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: file: https: http:; media-src 'self' file: https: http: blob:; connect-src 'self' https: http:; font-src 'self' data:;" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Pistil Launcher</title>
+  <link rel="stylesheet" href="css/app.css" />
+  <link rel="stylesheet" href="css/party.css" />
+</head>
+<body>
+  <svg id="liquidDefs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+    <filter id="liquidWarp" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.006 0.011" numOctaves="2" seed="9" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="10" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </svg>
+  <div id="splash">
+    <canvas id="splashParticles"></canvas>
+    <div class="splash-aurora aur-a"></div>
+    <div class="splash-aurora aur-b"></div>
+    <div class="splash-beam"></div>
+    <div class="splash-stage">
+      <div class="pcl-hex">
+        <div class="flower-glow"></div>
+        <div class="flower-rays"></div>
+        <div class="flower-float">
+          <svg class="flower-svg" viewBox="0 0 200 200" aria-hidden="true">
+            <defs>
+              <radialGradient id="petalGrad" cx="50%" cy="50%" r="52%">
+                <stop offset="0%" stop-color="#1a56cd" />
+                <stop offset="52%" stop-color="#4a9bff" />
+                <stop offset="100%" stop-color="#a6dbff" />
+              </radialGradient>
+              <radialGradient id="coreGrad" cx="42%" cy="36%" r="66%">
+                <stop offset="0%" stop-color="#fff6d2" />
+                <stop offset="55%" stop-color="#ffd66a" />
+                <stop offset="100%" stop-color="#ffa92b" />
+              </radialGradient>
+              <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fff3bd" stop-opacity=".95" />
+                <stop offset="55%" stop-color="#ffc94f" stop-opacity=".45" />
+                <stop offset="100%" stop-color="#ffb02e" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <circle class="flower-halo" cx="100" cy="100" r="46" fill="url(#coreGlow)" />
+            <g class="flower-petals">
+              <g transform="rotate(0 100 100)"><ellipse class="petal" style="--twist:-26deg; animation-delay:.16s" cx="100" cy="60" rx="25" ry="45" /></g>
+              <g transform="rotate(72 100 100)"><ellipse class="petal" style="--twist:26deg; animation-delay:.23s" cx="100" cy="60" rx="25" ry="45" /></g>
+              <g transform="rotate(144 100 100)"><ellipse class="petal" style="--twist:-26deg; animation-delay:.30s" cx="100" cy="60" rx="25" ry="45" /></g>
+              <g transform="rotate(216 100 100)"><ellipse class="petal" style="--twist:26deg; animation-delay:.37s" cx="100" cy="60" rx="25" ry="45" /></g>
+              <g transform="rotate(288 100 100)"><ellipse class="petal" style="--twist:-26deg; animation-delay:.44s" cx="100" cy="60" rx="25" ry="45" /></g>
+            </g>
+            <circle class="flower-core" cx="100" cy="100" r="27" />
+            <g class="flower-stamens">
+              <circle cx="100" cy="86" r="4.2" /><circle cx="113" cy="94" r="4.2" /><circle cx="108" cy="110" r="4.2" /><circle cx="92" cy="110" r="4.2" /><circle cx="87" cy="94" r="4.2" /><circle cx="100" cy="100" r="6.5" />
+            </g>
+          </svg>
+          <span class="flower-spark s1"></span>
+          <span class="flower-spark s2"></span>
+          <span class="flower-spark s3"></span>
+        </div>
+      </div>
+      <div class="splash-title" id="splashTitle"></div>
+      <div class="splash-sub">MINECRAFT LAUNCHER</div>
+      <div class="splash-bar"><i></i></div>
+      <div class="splash-status" id="splashStatus">初始化核心…</div>
+      <div class="splash-hint">点击任意处跳过</div>
+    </div>
+  </div>  </div>
+
+  <div id="nowLyric" class="hidden">
+    <div class="nl-head">NOW PLAYING · <span id="nlTitle">—</span></div>
+    <div class="nl-line" id="nlLine"></div>
+  </div>
+
+  <div id="wallpaper">
+    <div class="wp-base"></div>
+    <div class="wp-image"></div>
+    <video id="onlineWp" class="wp-video" muted loop playsinline preload="auto"></video>
+    <div class="wp-dim"></div>
+    <div class="wp-vignette"></div>
+    <div class="wp-glow"></div>
+    <canvas id="ambient"></canvas>
+      <canvas id="galaxyFx"></canvas>
+  </div>
+
+  <header id="titlebar">
+    <div class="brand">
+      <img class="logo-cube" src="../assets/icon.png" alt="Pistil Launcher" draggable="false" />
+      <div class="brand-text">
+        <b>Pistil Launcher</b>
+        <span>MINECRAFT LAUNCHER</span>
+      </div>
+    </div>
+    <nav id="tabs"></nav>
+    <div class="titlebar-right">
+      <div id="accountChip" class="account-chip"></div>
+      <div class="win-controls">
+        <button id="winMin" title="最小化">—</button>
+        <button id="winClose" class="close" title="关闭">×</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="view"></main>
+
+  <footer id="statusbar"></footer>
+
+  <div id="layer-toast"></div>
+  <div id="layer-modal"></div>
+  <div id="launchOverlay"></div>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="vendor/skinview3d.bundle.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/skin.js"></script>
+  <script src="js/skin3d.js"></script>
+  <script src="js/skinview.js"></script>
+  <script src="js/pages/composer.js"></script>
+  <script src="js/pages/ai-migrate.js"></script>
+  <script src="js/pages/contents.js"></script>
+  <script src="js/pages/home.js"></script>
+  <script src="js/pages/music.js"></script>
+  <script src="js/pages/download.js"></script>
+  <script src="js/pages/settings.js"></script>
+  <script src="js/party.js"></script>
+  <script src="js/pages/netplay.js"></script>
+  <script src="js/pages/more.js"></script>
+  <script src="js/packstudio.js"></script>
+  <script src="js/plugins-builtin.js"></script>
+  <script src="js/pages/plugins.js"></script>
+  <script src="js/pages/assistant.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/dropimport.js"></script>
+  <script src="js/skinpaint.js"></script>
+  <script src="js/frp.js"></script>
+  <script src="js/avatarpreview.js"></script>
+</body>
+</html>

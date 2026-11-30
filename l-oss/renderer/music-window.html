@@ -1,0 +1,203 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: file: https: http:; media-src 'self' file: data: https: http: blob:; connect-src 'self' https: http:;" />
+  <title>花蕊音乐</title>
+  <link rel="stylesheet" href="css/music-window.css" />
+</head>
+<body class="folia-mode fume-canvas player-slim">
+  <video id="mWp" muted loop playsinline preload="auto"></video>
+  <canvas id="orbit"></canvas>
+  <div class="veil"></div>
+
+  <header id="top">
+    <div class="brand">
+      <div class="gem"><i></i><i></i><i></i></div>
+      <div class="bt"><b>花蕊音乐</b><span>PISTIL PLAYER</span></div>
+    </div>
+    <div class="top-right">
+      <button id="mpBtn" class="folia-lib-btn" title="音乐台个性化">个性化</button>
+      <button id="vizBtn" class="folia-lib-btn viz-btn" title="切换 3D 音频可视化">音浪 · 地形</button>
+      <button id="foliaLibBtn" class="folia-lib-btn" title="打开曲库">曲库</button>
+      <button id="btnTop" class="wbtn" title="置顶"><svg viewBox="0 0 24 24"><path d="M12 3l3 6 6 1-4.5 4.2L18 21l-6-3.2L6 21l1.5-6.8L3 10l6-1z"/></svg></button>
+      <button id="btnMin" class="wbtn" title="最小化"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+      <button id="btnClose" class="wbtn close" title="关闭"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+  </header>
+
+  <div id="vizMenu" class="viz-menu" role="menu" aria-label="3D 音频可视化">
+    <div class="viz-head">3D 音频可视化</div>
+    <button class="viz-item active" data-viz="terrain" role="menuitem"><b>音浪地形</b><small>频谱山峰向远处延伸</small></button>
+    <button class="viz-item" data-viz="tunnel" role="menuitem"><b>音浪隧道</b><small>穿越一圈圈频谱光环</small></button>
+    <button class="viz-item" data-viz="city" role="menuitem"><b>频谱城市</b><small>3D 频谱天际线</small></button>
+    <button class="viz-item" data-viz="orbit" role="menuitem"><b>音频星球</b><small>环绕星球的音频光环</small></button>
+    <button class="viz-item" data-viz="ribbon" role="menuitem"><b>音浪银河</b><small>多层 3D 音浪丝带</small></button>
+    <button class="viz-item" data-viz="vortex" role="menuitem"><b>音频漩涡</b><small>粒子随低音旋转爆发</small></button>
+  </div>
+
+  <nav id="tabs">
+    <button data-tab="recommend" class="active">推荐</button>
+    <button data-tab="rank">排行榜</button>
+    <button data-tab="daily">每日推荐</button>
+    <button data-tab="mine">我的歌单</button>
+    <button data-tab="recent">最近播放</button>
+    <button data-tab="together">一起听</button>
+  </nav>
+
+  <section id="tabPanel">
+    <div class="tp-head"><span id="tpTitle">推荐</span><button id="tpClose" class="ibtn">✕</button></div>
+    <div id="tpBody"></div>
+  </section>
+
+  <aside id="cardScroll">
+    <div class="cs-head"><span>曲库</span><em id="slCount"></em></div>
+    <div class="cs-search">
+      <input id="csSearch" type="search" placeholder="搜索歌曲 / 歌手" autocomplete="off" spellcheck="false" />
+      <button id="csSearchClear" type="button" title="清空">✕</button>
+    </div>
+    <div id="csBody"></div>
+  </aside>
+
+  <main id="stage">
+    <div id="hero">
+      <div id="heroTitle">花蕊音乐</div>
+      <div id="heroArtist">滚轮翻找 · 点击播放</div>
+      <div id="heroMeta"></div>
+    </div>
+    <button id="bigPlay" class="big-play" title="播放 / 暂停"><svg id="iconBigPlay" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg><span id="bigPlayText">播放</span></button>
+  </main>
+
+  <aside id="lyricSide">
+    <div class="ls-head"><span>歌词</span><em id="lyricSideHint">—</em><button id="btnLyricFull" class="lyric-full-btn" title="Folia 式全屏歌词">⛶</button></div>
+    <div id="lyricSideBody" class="lyric-body">
+      <div id="lyricGhost" class="lyric-ghost"></div>
+      <div id="lyricLines" class="lyric-lines">
+        <div id="lyricPrev" class="lyric-row prev"></div>
+        <div id="lyricCur" class="lyric-row cur"></div>
+        <div id="lyricNext" class="lyric-row next"></div>
+      </div>
+      <div id="lyricHint" class="lyric-hint show">播放歌曲后这里显示歌词</div>
+    </div>
+  </aside>
+
+  <section id="folia">
+    <div id="foliaBg"></div>
+    <div id="foliaVeil"></div>
+    <svg id="foliaStars" viewBox="0 0 1180 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="none" stroke="rgba(243,212,154,.16)" stroke-width="1.2">
+        <polygon points="150,55 173,122 244,122 187,164 209,231 150,190 91,231 113,164 56,122 127,122" />
+        <polygon points="1000,90 1018,145 1076,145 1029,180 1047,235 1000,202 953,235 971,180 924,145 982,145" />
+      </g>
+      <g fill="none" stroke="rgba(243,212,154,.055)" stroke-width="1">
+        <circle cx="170" cy="430" r="130" stroke-dasharray="520 160" />
+        <circle cx="1010" cy="560" r="170" stroke-dasharray="680 220" />
+        <rect x="830" y="120" width="170" height="170" transform="rotate(18 915 205)" />
+        <path d="M360 620 l18 18 -18 18 -18 -18z" />
+        <path d="M720 110 l14 14 -14 14 -14 -14z" />
+      </g>
+      <g fill="none" stroke="rgba(143,230,196,.05)" stroke-width="1">
+        <circle cx="520" cy="90" r="90" stroke-dasharray="360 120" />
+        <rect x="100" y="600" width="120" height="120" transform="rotate(-12 160 660)" />
+      </g>
+      <g fill="none" stroke="rgba(243,212,154,.04)" stroke-width="1">
+        <path d="M880 620 l26 26 -26 26 -26 -26z" />
+      </g>
+      <g fill="none" stroke="rgba(243,212,154,.045)" stroke-width="1">
+        <path d="M110 170 L250 250 L360 210" />
+        <path d="M880 200 L980 300 L900 420" />
+        <path d="M260 600 L380 520 L520 590" />
+      </g>
+      <g fill="rgba(255,236,190,.35)">
+        <circle cx="250" cy="250" r="1.6" /><circle cx="360" cy="210" r="1.3" /><circle cx="980" cy="300" r="1.6" /><circle cx="900" cy="420" r="1.3" /><circle cx="380" cy="520" r="1.5" /><circle cx="520" cy="590" r="1.3" />
+      </g>
+    </svg>
+    <div id="foliaGhost"></div>
+    <div id="foliaLines"></div>
+    <canvas id="foliaCanvas" aria-hidden="true"></canvas>
+    <div id="foliaHint" class="show">播放歌曲后这里显示歌词</div>
+    <div id="foliaIdle">
+      <span class="idle-kicker">PISTIL MUSIC</span>
+      <b id="foliaIdleTitle">花蕊音乐</b>
+      <span id="foliaIdleArtist">选择一首歌开始</span>
+    </div>
+    <div id="foliaSong">
+      <div id="foliaCover"></div>
+      <div class="folia-track-text">
+        <span class="folia-kicker">NOW PLAYING</span>
+        <b id="foliaTitle">花蕊音乐</b>
+        <span id="foliaArtist">选择歌曲开始</span>
+        <span id="foliaMeta"></span>
+      </div>
+    </div>
+    <div id="foliaPd" aria-hidden="true">
+      <canvas id="pdWave" width="236" height="46"></canvas>
+      <b>Pistil Launcher</b>
+      <span id="pdMood">CALM</span>
+    </div>
+    <div id="foliaCredits">
+      <button id="foliaStyleBtn" class="folia-style-btn" title="选择歌曲风格">歌曲风格 · 浮名金</button>
+    </div>
+  </section>
+  <div id="foliaStyleMenu" class="folia-style-menu" role="menu" aria-label="歌曲风格">
+    <div class="viz-head">歌曲风格</div>
+    <div class="style-row">
+      <button class="style-chip active" data-style="gold">浮名金</button>
+      <button class="style-chip" data-style="cyber">赛博青</button>
+      <button class="style-chip" data-style="sunset">赤霞</button>
+      <button class="style-chip" data-style="violet">极光紫</button>
+      <button class="style-chip" data-style="moon">月白</button>
+    </div>
+  </div>
+
+  <footer id="player">
+    <div class="p-left">
+      <div id="miniCover" class="mini-cover"></div>
+      <div class="p-meta">
+        <div id="barTitle">未播放</div>
+        <div id="barArtist">选择歌曲开始</div>
+      </div>
+      <button id="btnFav" class="ibtn" title="收藏"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.6-9-9a5 5 0 0 1 9-2 5 5 0 0 1 9 2c-2 4.4-9 9-9 9z"/></svg></button>
+    </div>
+    <div class="p-center">
+      <div class="p-ctrl">
+        <button id="btnPrev" class="ibtn" title="上一首"><svg viewBox="0 0 24 24"><path d="M6 5v14M19 5L9 12l10 7z"/></svg></button>
+        <button id="btnPlay" class="p-play" title="播放"><svg id="iconPlay" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></button>
+        <button id="btnNext" class="ibtn" title="下一首"><svg viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7L5 19z"/></svg></button>
+      </div>
+      <div class="p-prog">
+        <span id="curTime">0:00</span>
+        <div class="bar" id="seekBar"><i id="seekFill"></i><b id="seekDot"></b></div>
+        <span id="totalTime">0:00</span>
+      </div>
+    </div>
+    <div class="p-right">
+      <span class="vol-ico"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.5a5 5 0 0 1 0 7"/></svg></span>
+      <button id="btnMode" class="ibtn" title="播放模式：顺序">↻</button>
+      <button id="btnMute" class="ibtn" title="静音">🔊</button>
+      <input id="volume" type="range" min="0" max="100" step="1" value="55" />
+    </div>
+  </footer>
+
+  <aside id="mpPanel" class="mp-panel" aria-hidden="true" style="display:none">
+    <div class="mp-head">
+      <div><b>音乐台个性化</b><small>Pistil Launcher · 动态壁纸</small></div>
+      <button id="mpClose" class="mp-close" title="关闭">✕</button>
+    </div>
+    <div class="mp-body">
+      <div class="mp-section-title">Pistil Launcher · 动态壁纸</div>
+      <div class="mp-section-desc">选择后只切换音乐台背景，不影响启动器</div>
+      <div id="mpGrid" class="mp-grid"><div class="mp-empty">正在读取…</div></div>
+      <div class="mp-foot">
+        <span id="mpStatus" class="mp-status">来自元气壁纸</span>
+        <div class="mp-actions">
+          <button id="mpMore" class="mp-btn">更多</button>
+          <button id="mpOff" class="mp-btn ghost">关闭动态壁纸</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <script src="js/music-window.js"></script>
+</body>
+</html>

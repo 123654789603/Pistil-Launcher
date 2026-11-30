@@ -1,0 +1,1 @@
+﻿(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.includes('打开工具箱'));if(b)b.click();setTimeout(()=>{const c=[...document.querySelectorAll('.tool-card')].find(x=>x.textContent.includes('模组特效'));if(c)c.click();},250);return 'ok'})()

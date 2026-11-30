@@ -1,0 +1,41 @@
+﻿# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output / packaged app
+dist/
+out/
+release/
+*.exe
+
+# Runtime data / logs
+logs/
+*.log
+relay/data/
+relay/node_modules/
+
+# Local editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Loose screenshots and debug captures
+docs/
+tools/*.png
+tools/_*.png
+tools/_*.js
+*.tmp
+*.zip
+
+# Large third-party media not distributed in the source repo
+assets/music/
+assets/fixmods/
+assets/maps/
+assets/terracotta/
+
+# Secrets
+.env
+.env.*
+*.pem
+*.p12
